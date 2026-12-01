@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Poverty as a Challenge | Class 9 Economics</title>
+  <style>
+
+
+:root {
+  --bg:#101827; --panel:#19263a; --text:#f4f7fc;
+  --muted:#b7c4d8; --accent:#69d6c4; --gold:#f6c76b;
+  --line:rgba(255,255,255,.12);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; color:var(--text);
+  background:radial-gradient(circle at 10% 5%,#263b58,transparent 32%),
+             radial-gradient(circle at 90% 80%,#1b4549,transparent 30%),var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+}
+.app { width:min(100% - 28px,1000px); margin:auto; padding:22px 0; }
+.topbar,.brand,.lesson-top,.controls,.control-group,.footer-inner {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.brand { justify-content:flex-start; }
+.brand-icon { font-size:32px; }
+.brand h1 { margin:0; font-size:19px; }
+.brand p { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.chapter-tag,.eyebrow {
+  color:var(--accent); font-size:10px; font-weight:800; letter-spacing:1.5px;
+}
+.chapter-tag { border:1px solid var(--line); padding:9px 12px; border-radius:30px; }
+.hero {
+  margin:24px 0 18px; padding:25px 30px; min-height:185px;
+  border-radius:22px; background:linear-gradient(115deg,#254b59,#263b5a 65%,#463d63);
+  display:flex; align-items:center; justify-content:space-between; overflow:hidden;
+}
+.hero-copy { max-width:570px; }
+.hero h2 { font-size:clamp(27px,5vw,42px); margin:10px 0; }
+.hero p { color:#d5e5ed; line-height:1.6; max-width:490px; margin-bottom:0; }
+.hero-art { width:175px; height:140px; position:relative; flex:0 0 175px; }
+.art-circle { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.28); }
+.circle-one { width:125px; height:125px; right:15px; top:5px; }
+.circle-two { width:90px; height:90px; right:32px; top:22px; }
+.art-book { position:absolute; font-size:65px; top:30px; right:40px; animation:float 3s ease-in-out infinite; }
+.art-star { position:absolute; color:var(--gold); font-size:25px; animation:twinkle 2s ease-in-out infinite alternate; }
+.star-one { top:4px; right:0; }
+.star-two { bottom:5px; left:5px; animation-delay:.7s; }
+.lesson-card {
+  background:rgba(25,38,58,.96); border:1px solid var(--line);
+  border-radius:22px; padding:22px; box-shadow:0 18px 55px rgba(0,0,0,.2);
+}
+.lesson-top h2 { margin:7px 0 0; font-size:clamp(20px,4vw,27px); }
+.scene-counter { background:#22334b; color:var(--accent); border-radius:20px; padding:8px 12px; font-size:13px; white-space:nowrap; }
+.progress-track { height:6px; background:#34435a; border-radius:20px; margin:18px 0; overflow:hidden; }
+.progress-fill { height:100%; width:10%; background:linear-gradient(90deg,var(--accent),#9de6a9); border-radius:inherit; transition:width .4s; }
+.visual-stage {
+  min-height:220px; border-radius:18px;
+  background:radial-gradient(circle at 50% 30%,rgba(105,214,196,.16),transparent 42%),linear-gradient(135deg,#24364e,#17283d);
+  border:1px solid var(--line); display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center; padding:20px; overflow:hidden;
+}
+.visual-symbol { font-size:clamp(55px,10vw,82px); line-height:1.2; animation:popIn .55s ease both; }
+.visual-label { font-size:20px; font-weight:800; margin-top:10px; }
+.visual-sub { color:var(--muted); margin-top:7px; font-size:14px; }
+.lesson-content { padding:20px 4px 8px; line-height:1.7; }
+.scene-description { color:#e0e8f2; font-size:15px; }
+.scene-description p { margin:0 0 12px; }
+.scene-description ul { margin:8px 0 12px; padding-left:22px; }
+.scene-description li { margin:5px 0; }
+.key-point {
+  margin-top:15px; padding:13px 15px; border-left:4px solid var(--gold);
+  border-radius:8px; background:rgba(246,199,107,.09);
+  color:#ffe4a9; font-size:14px; line-height:1.55;
+}
+.controls { flex-wrap:wrap; margin-top:20px; }
+.control-group { justify-content:flex-start; flex-wrap:wrap; }
+.control-button {
+  border:1px solid var(--line); color:var(--text); background:#293b54;
+  padding:11px 16px; border-radius:12px; cursor:pointer; transition:.2s;
+}
+.control-button:hover { background:#3a526e; transform:translateY(-2px); }
+.control-button.primary { background:var(--accent); color:#10232a; border-color:transparent; font-weight:800; }
+.control-button.primary:hover { background:#8ce8d8; }
+.control-button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.narration-status { color:var(--muted); font-size:12px; min-height:18px; margin-top:12px; }
+.footer { padding:22px 4px 5px; color:var(--muted); font-size:12px; }
+.footer-inner { border-top:1px solid var(--line); padding-top:16px; }
+.footer strong { color:var(--accent); font-weight:700; }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+@keyframes twinkle { from{opacity:.45;transform:scale(.8)} to{opacity:1;transform:scale(1.2)} }
+@keyframes popIn { from{opacity:0;transform:scale(.75) translateY(12px)} to{opacity:1;transform:scale(1) translateY(0)} }
+@media(max-width:620px) {
+  .app { width:min(100% - 18px,1000px); padding-top:14px; }
+  .topbar { align-items:flex-start; }
+  .chapter-tag { font-size:8px; padding:7px 9px; }
+  .hero { padding:22px 20px; }
+  .hero-art { width:90px; flex-basis:90px; transform:scale(.72); transform-origin:center right; }
+  .hero h2 { font-size:27px; }
+  .hero p { font-size:13px; }
+  .lesson-card { padding:15px; }
+  .visual-stage { min-height:190px; }
+  .controls { align-items:stretch; }
+  .control-group { width:100%; }
+  .control-button { flex:1; padding:11px 9px; font-size:13px; }
+  .footer-inner { align-items:flex-start; flex-direction:column; gap:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">📘</span>
+        <div><h1>Poverty as a Challenge</h1><p>Class 9 • Economics • Chapter 3</p></div>
+      </div>
+      <div class="chapter-tag">CHAPTER ANIMATION</div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">ECONOMICS • SOCIAL ISSUE</span>
+          <h2>Understanding Poverty</h2>
+          <p>Explore its meaning, causes, effects, trends and the steps taken to reduce it.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+          <div class="art-book">📖</div><div class="art-star star-one">✦</div><div class="art-star star-two">✧</div>
+        </div>
+      </section>
+      <section class="lesson-card">
+        <div class="lesson-top">
+          <div><span class="eyebrow">CHAPTER EXPLORER</span><h2 id="sceneTitle">Welcome to the Chapter</h2></div>
+          <span class="scene-counter" id="sceneCounter">1 / 10</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="visual-stage" id="visualStage">
+          <div class="visual-symbol" id="visualSymbol">🌍</div>
+          <div class="visual-label" id="visualLabel">A challenge for society</div>
+          <div class="visual-sub" id="visualSub">Discover the many dimensions of poverty.</div>
+        </div>
+        <div class="lesson-content">
+          <div class="scene-description" id="sceneDescription"></div>
+          <div class="key-point" id="keyPoint"></div>
+        </div>
+
+
+        <div class="controls">
+          <div class="control-group">
+            <button class="control-button" id="previousButton" type="button">← Previous</button>
+            <button class="control-button primary" id="nextButton" type="button">Next →</button>
+          </div>
+          <div class="control-group">
+            <button class="control-button" id="playButton" type="button">▶ Play narration</button>
+            <button class="control-button" id="pauseButton" type="button">Ⅱ Pause</button>
+            <button class="control-button" id="restartButton" type="button">↻ Restart</button>
+          </div>
+        </div>
+        <div class="narration-status" id="narrationStatus" aria-live="polite">
+          Ready. Select Play narration to hear this scene.
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <strong>Animation By Pratik Roy</strong>
+        <strong>Study Extraordinary</strong>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+
+const scenes = [
+  {
+    title: "1. What is Poverty?",
+    symbol: "🌍",
+    label: "A challenge for society",
+    sub: "Poverty has many dimensions.",
+    narration: "Poverty is one of the most difficult challenges faced by independent India. Poor people may include landless labourers in villages, people living in overcrowded settlements in cities, daily wage workers and child workers. Poverty is not simply a lack of money. It can also mean a lack of food, shelter, education, healthcare and security.",
+    html: `
+      <p>Poverty is a condition in which people are unable to fulfil their basic needs and live a decent life. It affects both rural and urban communities.</p>
+      <ul>
+        <li>In villages: landless labourers and people without regular work.</li>
+        <li>In cities: daily-wage workers and families living in overcrowded settlements.</li>
+        <li>Other signs: hunger, poor health, lack of education and insecurity.</li>
+      </ul>
+      <p>The chapter introduces two examples to show how poverty affects everyday life.</p>`,
+    key: "Remember: Poverty is multidimensional. Income is important, but health, education, shelter and dignity also matter."
+  },
+  {
+    title: "2. Two Typical Cases of Poverty",
+    symbol: "🏘️",
+    label: "Ram Saran and Lakha Singh",
+    sub: "Different lives, similar hardship.",
+    narration: "The chapter describes two typical cases. Ram Saran is a daily-wage labourer in a wheat flour mill near Ranchi in Jharkhand. His work is irregular and his earnings are insufficient for his family. Lakha Singh is a landless labourer who works on other people's farms. His family faces problems such as landlessness, unemployment, a large family, illiteracy, poor health and child labour. These examples show that poverty is connected with many disadvantages.",
+    html: `
+      <p><strong>Urban case — Ram Saran:</strong> He works as a daily-wage labourer in a wheat flour mill near Ranchi, Jharkhand. His employment is irregular, and his income is not enough to support his family of six.</p>
+      <p><strong>Rural case — Lakha Singh:</strong> He is a landless labourer who depends on work on other people's farms. His family faces several disadvantages.</p>
+      <ul>
+        <li>Landlessness and unemployment</li>
+        <li>Large family size and illiteracy</li>
+        <li>Poor health and malnutrition</li>
+        <li>Child labour and helplessness</li>
+      </ul>`,
+    key: "The two cases show that poverty exists in both rural and urban India and is linked to insecure work and lack of resources."
+  },
+  {
+    title: "3. The Poverty Line",
+    symbol: "📏",
+    label: "Measuring minimum needs",
+    sub: "A standard used to estimate poverty.",
+    narration: "The poverty line is an accepted minimum level of income or consumption needed to satisfy basic needs. These needs include food, clothing, footwear, fuel, light, education and medical requirements. In India, the traditional method also considered calorie requirements. The accepted average requirement was 2,400 calories per person per day in rural areas and 2,100 calories in urban areas. The figures in this chapter are historical estimates for 2011 to 2012.",
+    html: `
+      <p>The <strong>poverty line</strong> is a minimum level of income or consumption expenditure needed to meet basic needs.</p>
+      <p>It includes requirements such as food, clothing, footwear, fuel, light, education and medical care.</p>
+      <p><strong>Calorie requirements used in the chapter:</strong></p>
+      <ul>
+        <li>Rural areas: 2,400 calories per person per day.</li>
+        <li>Urban areas: 2,100 calories per person per day.</li>
+      </ul>
+      <p>For 2011–12, the chapter gives a poverty line of ₹816 per person per month in rural areas and ₹1,000 in urban areas. These are historical textbook figures, not present-day poverty thresholds.</p>`,
+    key: "Exam fact: Rural calorie requirement = 2,400; urban calorie requirement = 2,100 calories per person per day."
+  },
+  {
+    title: "4. Poverty Estimates and Trends in India",
+    symbol: "📉",
+    label: "Poverty ratio declined",
+    sub: "The share of people below the poverty line fell.",
+    narration: "The chapter uses estimates for 1993 to 1994, 2004 to 2005 and 2011 to 2012. The all-India poverty ratio declined from 44.3 percent in 1993 to 1994, to 37.2 percent in 2004 to 2005, and to 21.9 percent in 2011 to 2012. The number of poor people did not fall between the first two observations, partly because of population growth. Between 2004 to 2005 and 2011 to 2012, the number of poor people fell from 407.1 million to 269.3 million.",
+    html: `
+      <p>The chapter's table shows a decline in the poverty ratio:</p>
+      <ul>
+        <li><strong>1993–94:</strong> 44.3% total poverty ratio.</li>
+        <li><strong>2004–05:</strong> 37.2% total poverty ratio.</li>
+        <li><strong>2011–12:</strong> 21.9% total poverty ratio.</li>
+      </ul>
+      <p>The number of poor people was 403.7 million in 1993–94, 407.1 million in 2004–05 and 269.3 million in 2011–12.</p>
+      <p>This shows why the poverty ratio and the total number of poor people must be understood separately.</p>`,
+    key: "Historical NCERT figures: Total poverty ratio fell from 44.3% in 1993–94 to 21.9% in 2011–12."
+  },
+  {
+    title: "5. Vulnerable Groups",
+    symbol: "🤝",
+    label: "Some groups face greater risk",
+    sub: "Poverty does not affect everyone equally.",
+    narration: "The chapter identifies Scheduled Caste and Scheduled Tribe households as especially vulnerable social groups. Among economic groups, rural agricultural labour households and urban casual labour households are especially vulnerable. The chapter also points to the double disadvantage faced by people who belong to socially disadvantaged groups and depend on casual wage labour. Women, children, especially the girl child, and elderly people in poor families may face additional disadvantages.",
+    html: `
+      <p><strong>Social groups especially vulnerable:</strong></p>
+      <ul>
+        <li>Scheduled Caste households</li>
+        <li>Scheduled Tribe households</li>
+      </ul>
+      <p><strong>Economic groups especially vulnerable:</strong></p>
+      <ul>
+        <li>Rural agricultural labour households</li>
+        <li>Urban casual labour households</li>
+      </ul>
+      <p>The chapter explains that a person may face a double disadvantage when social disadvantage combines with insecure casual wage work. Women, children—particularly the girl child—and elderly people can be among the poorest of the poor.</p>`,
+    key: "Remember both categories: social vulnerability and economic vulnerability. Do not mix them up."
+  },
+  {
+    title: "6. Differences Between States",
+    symbol: "🗺️",
+    label: "Poverty varies across India",
+    sub: "States have experienced different levels of progress.",
+    narration: "The chapter explains that poverty reduction has not been equally successful in every state. For 2011 to 2012, the all-India head count ratio was 21.9 percent. Bihar and Odisha were among the states with particularly high poverty ratios in the chapter's discussion. Punjab and Haryana benefited from agricultural growth. Kerala focused on human resource development. Land reforms helped in West Bengal, while the public distribution system may have contributed to improvement in Andhra Pradesh and Tamil Nadu.",
+    html: `
+      <p>Poverty levels and the speed of poverty reduction differ from state to state.</p>
+      <ul>
+        <li><strong>Punjab and Haryana:</strong> agricultural growth helped reduce poverty.</li>
+        <li><strong>Kerala:</strong> greater focus on human resource development.</li>
+        <li><strong>West Bengal:</strong> land reform measures helped.</li>
+        <li><strong>Andhra Pradesh and Tamil Nadu:</strong> the public distribution system may have helped.</li>
+      </ul>
+      <p>The chapter identifies Bihar and Odisha as states with particularly high poverty ratios in its 2011–12 discussion.</p>`,
+    key: "State comparisons are explained through differences in agriculture, education and health, land reforms and food distribution."
+  },
+  {
+    title: "7. Global Poverty Scenario",
+    symbol: "🌐",
+    label: "A worldwide challenge",
+    sub: "Progress has differed across regions.",
+    narration: "The chapter describes global poverty using the historical international poverty line of less than 1.25 dollars per person per day. It reports that the proportion of people in developing countries living below this line fell from 43 percent in 1990 to 22 percent in 2008. China and several Southeast Asian countries made substantial progress, supported by rapid economic growth and investment in human resource development. Progress was uneven across regions. These figures belong to the textbook's historical period.",
+    html: `
+      <p>The chapter uses the historical World Bank benchmark of living on less than <strong>$1.25 per person per day</strong>.</p>
+      <ul>
+        <li>Developing-country poverty fell from 43% in 1990 to 22% in 2008.</li>
+        <li>China and Southeast Asian countries made substantial progress.</li>
+        <li>Sub-Saharan Africa continued to face serious poverty challenges.</li>
+      </ul>
+      <p>The chapter's country comparison for 2010–13 also shows large differences between countries. These are historical figures and should not be treated as current poverty estimates.</p>`,
+    key: "The textbook's $1.25 benchmark and global percentages are historical data from its 2015–16 edition."
+  },
+  {
+    title: "8. Major Causes of Poverty in India",
+    symbol: "🔎",
+    label: "Many causes work together",
+    sub: "Historical, economic and social factors.",
+    narration: "The chapter discusses several causes of poverty. Colonial economic policies damaged traditional handicrafts and discouraged the development of industries. Low economic growth and population growth increased pressure on resources. The benefits of the Green Revolution were limited to some regions. Job creation was not enough for all job seekers. Unequal distribution of land and other resources, poor implementation of land reforms, social obligations and indebtedness also contributed to poverty.",
+    html: `
+      <p><strong>Important causes discussed in the chapter:</strong></p>
+      <ul>
+        <li>Colonial economic policies and decline of traditional handicrafts.</li>
+        <li>Low economic growth and rapid population growth.</li>
+        <li>Unequal spread of the benefits of the Green Revolution.</li>
+        <li>Insufficient employment opportunities.</li>
+        <li>Unequal distribution of land and other resources.</li>
+        <li>Poor implementation of land reforms.</li>
+        <li>Social obligations, high expenses and indebtedness.</li>
+      </ul>
+      <p>Indebtedness can both contribute to poverty and result from it.</p>`,
+    key: "Poverty has no single cause. Historical exploitation, unequal resources, unemployment and social factors all contribute."
+  },
+  {
+    title: "9. Anti-Poverty Measures",
+    symbol: "🏛️",
+    label: "Growth plus targeted programmes",
+    sub: "Two broad pillars of government strategy.",
+    narration: "The chapter describes two broad pillars of the government's anti-poverty strategy: promotion of economic growth and targeted anti-poverty programmes. It discusses programmes such as the Prime Minister's Rozgar Yojana, the Rural Employment Generation Programme, Swarnajayanti Gram Swarozgar Yojana, the Pradhan Mantri Gramodaya Yojana, Antyodaya Anna Yojana and the Mahatma Gandhi National Rural Employment Guarantee Act. MGNREGA, enacted in 2005, aims to provide 100 days of wage employment in a year to every rural household whose adult members volunteer for unskilled manual work. One-third of the proposed jobs are reserved for women.",
+    html: `
+      <p>The chapter describes two broad pillars:</p>
+      <ul>
+        <li>Promotion of economic growth.</li>
+        <li>Targeted anti-poverty programmes.</li>
+      </ul>
+      <p><strong>Programmes named in the chapter:</strong></p>
+      <ul>
+        <li>PMRY (1993): self-employment for educated unemployed youth.</li>
+        <li>REGP (1995): employment opportunities in rural areas and small towns.</li>
+        <li>SGSY (1999): self-help groups, bank credit and subsidy for poor families.</li>
+        <li>PMGY (2000): support for basic services such as health, education, shelter, drinking water and rural electrification.</li>
+        <li>Antyodaya Anna Yojana: food security support for the poorest families.</li>
+        <li>MGNREGA (2005): 100 days of guaranteed wage employment per rural household per year, subject to the Act's conditions; one-third of the proposed jobs are reserved for women.</li>
+      </ul>`,
+    key: "MGNREGA 2005: 100 days of wage employment per rural household per year; one-third of the proposed jobs reserved for women."
+  },
+  {
+    title: "10. Human Poverty and the Road Ahead",
+    symbol: "🌱",
+    label: "Beyond income",
+    sub: "Dignity, opportunity and equal access matter.",
+    narration: "The chapter concludes that the official poverty line captures only a limited part of what poverty means. Human poverty includes a lack of education, shelter, healthcare, job security and self-confidence. It also includes discrimination and lack of dignity. The poorest of the poor may include women, children and elderly people in poor households. Poverty is a moving target because the minimum standard considered necessary for a decent life changes as society develops. Future progress requires economic growth, education, healthcare, job security, women's empowerment and dignity for all.",
+    html: `
+      <p><strong>Human poverty</strong> broadens the idea of poverty beyond income. It includes lack of:</p>
+      <ul>
+        <li>Education, shelter and healthcare</li>
+        <li>Job security and self-confidence</li>
+        <li>Freedom from caste and gender discrimination</li>
+        <li>Dignity and equal opportunities</li>
+      </ul>
+      <p>The chapter calls poverty a <strong>moving target</strong>: as society develops, expectations about the minimum necessary standard of living also change.</p>
+      <p>Further progress requires higher economic growth, universal free elementary education, declining population growth, and greater empowerment of women and economically weaker sections.</p>`,
+    key: "Final idea: Reducing income poverty is not enough. The wider goal is to ensure health, education, security, equality and dignity."
+  }
+];
+
+const titleEl = document.getElementById("sceneTitle");
+const counterEl = document.getElementById("sceneCounter");
+const progressEl = document.getElementById("progressFill");
+const symbolEl = document.getElementById("visualSymbol");
+const labelEl = document.getElementById("visualLabel");
+const subEl = document.getElementById("visualSub");
+const descriptionEl = document.getElementById("sceneDescription");
+const keyEl = document.getElementById("keyPoint");
+const statusEl = document.getElementById("narrationStatus");
+
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const playButton = document.getElementById("playButton");
+const pauseButton = document.getElementById("pauseButton");
+const restartButton = document.getElementById("restartButton");
+
+let currentScene = 0;
+let currentUtterance = null;
+let autoPlaySequence = false;
+let speechSession = 0;
+let advanceTimer = null;
+
+function cancelSpeech() {
+  speechSession++;
+
+  if (advanceTimer !== null) {
+    clearTimeout(advanceTimer);
+    advanceTimer = null;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  currentUtterance = null;
+}
+
+function renderScene() {
+  const scene = scenes[currentScene];
+
+  titleEl.textContent = scene.title;
+  counterEl.textContent =
+    (currentScene + 1) + " / " + scenes.length;
+
+  progressEl.style.width =
+    (((currentScene + 1) / scenes.length) * 100) + "%";
+
+  symbolEl.textContent = scene.symbol;
+  labelEl.textContent = scene.label;
+  subEl.textContent = scene.sub;
+
+  descriptionEl.innerHTML = scene.html;
+  keyEl.textContent = scene.key;
+
+  symbolEl.style.animation = "none";
+  void symbolEl.offsetWidth;
+  symbolEl.style.animation = "popIn .55s ease both";
+
+  previousButton.disabled = currentScene === 0;
+  nextButton.disabled = currentScene === scenes.length - 1;
+
+  previousButton.style.opacity =
+    previousButton.disabled ? ".45" : "1";
+
+  nextButton.style.opacity =
+    nextButton.disabled ? ".45" : "1";
+}
+
+function showSceneAndSpeak(index) {
+  if (index < 0 || index >= scenes.length) {
+    finishSequence();
+    return;
+  }
+
+  currentScene = index;
+  cancelSpeech();
+  renderScene();
+
+  if (autoPlaySequence) {
+    speakCurrentScene();
+  } else {
+    statusEl.textContent =
+      "Scene ready. Select Play narration to listen.";
+  }
+}
+
+function speakCurrentScene() {
+  if (!("speechSynthesis" in window)) {
+    autoPlaySequence = false;
+    statusEl.textContent =
+      "Speech narration is not supported by this browser.";
+    return;
+  }
+
+  if (!autoPlaySequence) return;
+
+  const scene = scenes[currentScene];
+  const thisSession = speechSession;
+
+  const utterance = new SpeechSynthesisUtterance(
+    scene.narration
+  );
+
+  currentUtterance = utterance;
+
+  utterance.lang = "en-IN";
+  utterance.rate = 0.92;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  utterance.onstart = function() {
+    if (thisSession !== speechSession) return;
+
+    statusEl.textContent =
+      "Playing narration: " + scene.title;
+  };
+
+  utterance.onend = function() {
+    if (thisSession !== speechSession) return;
+    if (!autoPlaySequence) return;
+
+    currentUtterance = null;
+
+    if (currentScene < scenes.length - 1) {
+      statusEl.textContent =
+        "Scene completed. Moving to the next scene...";
+
+      advanceTimer = setTimeout(function() {
+        if (thisSession !== speechSession) return;
+        if (!autoPlaySequence) return;
+
+        currentScene++;
+        renderScene();
+        speakCurrentScene();
+      }, 450);
+    } else {
+      finishSequence();
+    }
+  };
+
+  utterance.onerror = function(event) {
+    if (thisSession !== speechSession) return;
+
+    if (
+      event.error === "canceled" ||
+      event.error === "interrupted"
+    ) {
+      return;
+    }
+
+    autoPlaySequence = false;
+    currentUtterance = null;
+
+    statusEl.textContent =
+      "Narration stopped unexpectedly. Press Play narration to try again.";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function finishSequence() {
+  autoPlaySequence = false;
+  cancelSpeech();
+
+  statusEl.textContent =
+    "🎉 You have completed all 10 scenes of Poverty as a Challenge!";
+}
+
+function playNarration() {
+  if (!("speechSynthesis" in window)) {
+    statusEl.textContent =
+      "Your browser does not support speech narration.";
+    return;
+  }
+
+  if (autoPlaySequence && window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    statusEl.textContent = "Narration resumed.";
+    return;
+  }
+
+  autoPlaySequence = true;
+  cancelSpeech();
+  speakCurrentScene();
+}
+
+function pauseNarration() {
+  if (!("speechSynthesis" in window)) {
+    statusEl.textContent =
+      "Your browser does not support speech narration.";
+    return;
+  }
+
+  if (window.speechSynthesis.speaking &&
+      !window.speechSynthesis.paused) {
+    window.speechSynthesis.pause();
+    statusEl.textContent =
+      "Narration paused. Press Pause again to resume.";
+  } else if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    statusEl.textContent = "Narration resumed.";
+  } else {
+    statusEl.textContent =
+      "No narration is currently playing. Press Play narration.";
+  }
+}
+
+function goNext() {
+  if (currentScene >= scenes.length - 1) return;
+
+  const continuePlaying = autoPlaySequence;
+
+  currentScene++;
+  cancelSpeech();
+  renderScene();
+
+  if (continuePlaying) {
+    autoPlaySequence = true;
+    speakCurrentScene();
+  } else {
+    statusEl.textContent = "Next scene loaded.";
+  }
+}
+
+function goPrevious() {
+  if (currentScene <= 0) return;
+
+  const continuePlaying = autoPlaySequence;
+
+  currentScene--;
+  cancelSpeech();
+  renderScene();
+
+  if (continuePlaying) {
+    autoPlaySequence = true;
+    speakCurrentScene();
+  } else {
+    statusEl.textContent = "Previous scene loaded.";
+  }
+}
+
+function restartLesson() {
+  autoPlaySequence = false;
+  cancelSpeech();
+
+  currentScene = 0;
+  renderScene();
+
+  statusEl.textContent =
+    "Lesson restarted. Press Play narration to begin.";
+}
+
+previousButton.addEventListener("click", goPrevious);
+nextButton.addEventListener("click", goNext);
+playButton.addEventListener("click", playNarration);
+pauseButton.addEventListener("click", pauseNarration);
+restartButton.addEventListener("click", restartLesson);
+
+document.addEventListener("keydown", function(event) {
+  if (event.target.closest("button")) return;
+
+  if (event.key === "ArrowRight") {
+    goNext();
+  }
+
+  if (event.key === "ArrowLeft") {
+    goPrevious();
+  }
+});
+
+window.addEventListener("beforeunload", function() {
+  autoPlaySequence = false;
+  cancelSpeech();
+});
+
+renderScene();
+  </script>
+</body>
+</html>
+
+
